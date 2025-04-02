@@ -2,13 +2,13 @@
   "expo": {
     "name": "Big Fish Info",
     "slug": "bigfishbonanza",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "default",
-    "icon": "./assets/logo.png",
+    "icon": "./assets/logoIos.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/logo.png",
+      "image": "./assets/logoIos.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -53,7 +53,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/logo.png",
+        "foregroundImage": "./assets/logoIos.png",
         "backgroundColor": "#ffffff"
       },
       "package": "com.big.fish.bonanza.sfgsdmre",
@@ -62,7 +62,7 @@
       ]
     },
     "web": {
-      "favicon": "./assets/logo.png"
+      "favicon": "./assets/logoIos.png"
     },
     "plugins": [
       [
@@ -133,7 +133,7 @@
         }
       }
     },
-    "runtimeVersion": "1.0.0",
+    "runtimeVersion": "1.0.1",
     "updates": {
       "requestHeaders": {
         "expo-channel-name": "bigfishbonanza"
