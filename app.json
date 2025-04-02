@@ -2,7 +2,7 @@
   "expo": {
     "name": "Big Fish Info",
     "slug": "bigfishbonanza",
-    "version": "1.0.1",
+    "version": "1.0.0",
     "orientation": "default",
     "icon": "./assets/logoIos.png",
     "userInterfaceStyle": "light",
@@ -133,7 +133,7 @@
         }
       }
     },
-    "runtimeVersion": "1.0.1",
+    "runtimeVersion": "1.0.3",
     "updates": {
       "requestHeaders": {
         "expo-channel-name": "bigfishbonanza"
