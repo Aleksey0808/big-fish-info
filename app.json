@@ -4,11 +4,11 @@
     "slug": "bigfishbonanza",
     "version": "1.0.0",
     "orientation": "default",
-    "icon": "./assets/logoIos.png",
+    "icon": "./assets/logo.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/logoIos.png",
+      "image": "./assets/logo.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -53,7 +53,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/logoIos.png",
+        "foregroundImage": "./assets/logo.png",
         "backgroundColor": "#ffffff"
       },
       "package": "com.big.fish.bonanza.sfgsdmre",
@@ -62,7 +62,7 @@
       ]
     },
     "web": {
-      "favicon": "./assets/logoIos.png"
+      "favicon": "./assets/logo.png"
     },
     "plugins": [
       [
