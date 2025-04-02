@@ -16,7 +16,6 @@ import {
 import { useFont } from '../context/FontContext';
 import { FishingNotesContext } from '../context/FishingNotesContext';
 import { Feather } from '@expo/vector-icons';
-import DatePicker from 'react-native-date-picker';
 import LinearGradient from 'react-native-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -26,43 +25,41 @@ const FishingNotesScreen = ({ navigation }) => {
   const fonts = useFont();
   const { fishingNotes, addFishingNote, editFishingNote, deleteFishingNote } = useContext(FishingNotesContext);
 
-  const [date, setDate] = useState(null);
+  const [date, setDate] = useState(''); 
   const [gear, setGear] = useState('');
   const [catchType, setCatchType] = useState('');
   const [quantity, setQuantity] = useState('');
   const [location, setLocation] = useState('');
   const [editingNoteId, setEditingNoteId] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
-  const [showDatePicker, setShowDatePicker] = useState(false);
 
-  const formatDate = (dateObj) => {
-    if (!dateObj) return '';
-    return dateObj.toISOString().split('T')[0];
+  const formatDate = (dateString) => {
+    if (!dateString || !/^\d{4}-\d{2}-\d{2}$/.test(dateString)) return dateString;
+    return dateString; 
   };
 
   const openForm = (note = null) => {
     if (note) {
-      setDate(new Date(note.date));
+      setDate(note.date);
       setGear(note.gear);
       setCatchType(note.catchType);
       setQuantity(note.quantity.toString());
       setLocation(note.location);
       setEditingNoteId(note.id);
     } else {
-      setDate(null);
+      setDate('');
       setGear('');
       setCatchType('');
       setQuantity('');
       setLocation('');
       setEditingNoteId(null);
     }
-    setShowDatePicker(false);
     setModalVisible(true);
   };
 
   const handleSaveNote = () => {
-    if (!date) {
-      Alert.alert('Error', 'Please select a date!');
+    if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      Alert.alert('Error', 'Please enter a valid date in YYYY-MM-DD format!');
       return;
     }
     const formattedDate = formatDate(date);
@@ -83,7 +80,7 @@ const FishingNotesScreen = ({ navigation }) => {
   };
 
   const handleDeleteNote = (id) => {
-     deleteFishingNote(id)
+    deleteFishingNote(id);
   };
 
   const rotation = new Animated.Value(0);
@@ -184,10 +181,7 @@ const FishingNotesScreen = ({ navigation }) => {
           animationType="slide"
           transparent={true}
           visible={modalVisible}
-          onRequestClose={() => {
-            setModalVisible(false);
-            setShowDatePicker(false);
-          }}
+          onRequestClose={() => setModalVisible(false)}
         >
           <View style={styles.modalContainer}>
             <View style={styles.modalContent}>
@@ -195,36 +189,14 @@ const FishingNotesScreen = ({ navigation }) => {
                 {editingNoteId ? 'Edit Fishing Note' : 'Add Fishing Note'}
               </Text>
 
-              <TouchableOpacity
-                style={styles.dateButton}
-                onPress={() => setShowDatePicker(!showDatePicker)}
-              >
-                <Text style={[styles.dateButtonText, { fontFamily: fonts.regular }]}>
-                  {date ? formatDate(date) : 'Select Date'}
-                </Text>
-              </TouchableOpacity>
-
-              {showDatePicker && (
-                <View style={styles.datePickerWrapper}>
-                  <DatePicker
-                    date={date || new Date()}
-                    onDateChange={(newDate) => {
-                      setDate(newDate);
-                    }}
-                    mode="date"
-                    style={styles.datePicker}
-                    androidVariant="nativeAndroid" 
-                    textColor="#5C4033" 
-                    backgroundColor="#5C4033" 
-                  />
-                  <TouchableOpacity
-                    style={styles.confirmButton}
-                    onPress={() => setShowDatePicker(false)}
-                  >
-                    <Text style={[styles.buttonText, { fontFamily: fonts.bold }]}>Confirm</Text>
-                  </TouchableOpacity>
-                </View>
-              )}
+              <TextInput
+                style={styles.input}
+                placeholder="Date (YYYY-MM-DD)"
+                placeholderTextColor="#6B8290"
+                value={date}
+                onChangeText={setDate}
+                keyboardType="numeric" 
+              />
 
               <TextInput
                 style={styles.input}
@@ -262,10 +234,7 @@ const FishingNotesScreen = ({ navigation }) => {
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={styles.cancelButton}
-                  onPress={() => {
-                    setModalVisible(false);
-                    setShowDatePicker(false);
-                  }}
+                  onPress={() => setModalVisible(false)}
                 >
                   <Text style={[styles.buttonText, { fontFamily: fonts.bold }]}>Cancel</Text>
                 </TouchableOpacity>
@@ -397,30 +366,6 @@ const styles = StyleSheet.create({
     textShadowOffset: { width: 1, height: 1 },
     textShadowRadius: 3,
   },
-  dateButton: {
-    backgroundColor: '#E0F7FA',
-    borderRadius: 10,
-    padding: 10,
-    borderWidth: 1,
-    borderColor: '#5AC8B0',
-    marginBottom: 15,
-    alignItems: 'center',
-  },
-  dateButtonText: {
-    fontSize: 16,
-    color: '#5C4033',
-  },
-  datePickerWrapper: {
-    alignItems: 'center',
-    marginBottom: 15,
-    backgroundColor: '#FFF3E0', 
-    borderRadius: 10,
-    padding: 10,
-  },
-  datePicker: {
-    width: 300,
-    marginBottom: 10,
-  },
   input: {
     backgroundColor: '#E0F7FA',
     borderRadius: 10,
@@ -450,17 +395,6 @@ const styles = StyleSheet.create({
   },
   cancelButton: {
     backgroundColor: '#F44336',
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    borderRadius: 10,
-    elevation: 4,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 3,
-  },
-  confirmButton: {
-    backgroundColor: '#4CAF50',
     paddingVertical: 10,
     paddingHorizontal: 20,
     borderRadius: 10,
