@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Big Fish Info",
-    "slug": "bigfishbonanza",
+    "slug": "bigfish",
     "version": "1.0.1",
     "orientation": "default",
     "icon": "./assets/logo.png",
@@ -136,7 +136,7 @@
     "runtimeVersion": "1.0.0",
     "updates": {
       "requestHeaders": {
-        "expo-channel-name": "bigfishbonanza"
+        "expo-channel-name": "bigfish"
       },
       "url": "https://u.expo.dev/5df71344-c7ea-4603-84bf-2123a88149e1"
     }
